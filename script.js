@@ -40,19 +40,31 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   menuButton?.setAttribute('aria-label', 'Abrir menú');
 }));
 
-const heroCopy = document.querySelector('.hero-copy');
-const heroCanvas = document.querySelector('.hero-canvas');
 const topbar = document.querySelector('.topbar');
+const scrollSections = [...document.querySelectorAll('.hero, .solutions, .projects, .closing, .pricing-hero, .price-service, .bundles, .guarantee, .faq, .pricing-last, .footer')];
+scrollSections.forEach((section) => section.classList.add('scroll-focus-section'));
 let scrollFrame = 0;
-if (heroCopy && heroCanvas) window.addEventListener('scroll', () => {
+const updateScrollFocus = () => {
   if (scrollFrame) return;
   scrollFrame = requestAnimationFrame(() => {
-    const progress = Math.min(window.scrollY / Math.max(heroCopy.offsetHeight * 0.7, 1), 1);
-    heroCanvas.style.setProperty('--hero-blur', `${progress * 8}px`);
-    heroCanvas.style.setProperty('--hero-opacity', String(1 - progress * 0.32));
-    heroCanvas.style.setProperty('--hero-shift', `${progress * -10}px`);
+    const viewportCenter = window.innerHeight * 0.52;
+    const blurRange = Math.max(window.innerHeight * 0.9, 1);
+    scrollSections.forEach((section) => {
+      const bounds = section.getBoundingClientRect();
+      const distance = viewportCenter < bounds.top
+        ? bounds.top - viewportCenter
+        : viewportCenter > bounds.bottom
+          ? viewportCenter - bounds.bottom
+          : 0;
+      const depth = Math.min(distance / blurRange, 1);
+      section.style.setProperty('--section-blur', `${depth * 5}px`);
+      section.style.setProperty('--section-opacity', String(1 - depth * 0.14));
+    });
     topbar.classList.toggle('scrolled', window.scrollY > 24);
     scrollFrame = 0;
   });
-}, { passive: true });
-else window.addEventListener('scroll', () => topbar?.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+};
+window.addEventListener('scroll', updateScrollFocus, { passive: true });
+window.addEventListener('resize', updateScrollFocus, { passive: true });
+window.addEventListener('load', updateScrollFocus, { once: true });
+updateScrollFocus();
