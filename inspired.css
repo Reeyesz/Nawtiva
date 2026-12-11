@@ -3,13 +3,13 @@
 .topbar{position:fixed;inset:0 0 auto;height:76px;padding:0 clamp(22px,5vw,76px);background:transparent;border-bottom-color:transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
 .topbar.scrolled{background:rgba(10,15,29,.88);border-bottom-color:rgba(255,255,255,.12);backdrop-filter:blur(14px)}
 .brand{width:152px}
-.hero{display:block;width:100%;height:auto;min-height:0;overflow:hidden}
-.hero-canvas{position:relative;min-height:min(850px,100svh);height:min(850px,100svh);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 68% 30%,rgba(0,84,255,.16),transparent 40%),#0A0F1D;filter:blur(var(--hero-blur,0px));opacity:var(--hero-opacity,1);transform:translateY(var(--hero-shift,0px));transition:filter .08s linear,opacity .08s linear}
+.hero{position:relative;z-index:2;display:block;width:100%;height:auto;min-height:0;overflow:hidden}
+.hero-canvas{position:relative;min-height:min(850px,100svh);height:min(850px,100svh);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 68% 30%,rgba(0,84,255,.16),transparent 40%),linear-gradient(180deg,rgba(10,15,29,.76),rgba(10,15,29,.76));filter:blur(var(--hero-blur,0px));opacity:var(--hero-opacity,1);transform:translateY(var(--hero-shift,0px));transition:filter .08s linear,opacity .08s linear}
 .hero-canvas:before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(10,15,29,.12),transparent 48%,rgba(10,15,29,.75)),repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.012) 6px)}
 .hero-meta{position:absolute;top:106px;left:clamp(24px,6.6vw,108px);right:clamp(24px,6.6vw,108px);display:flex;justify-content:space-between;font:7px var(--mono);letter-spacing:.13em;color:#8F99A8}
 .hero-meta span:last-child{color:#8fafff}
 .hero-watermark{position:absolute;z-index:-2;width:min(78vw,1120px);height:auto;right:-12%;bottom:-47%;opacity:.055;animation:mark-breathe 9s ease-in-out infinite alternate}
-.page-wave-field{position:fixed;z-index:2;left:-10%;top:16vh;width:120%;height:68vh;fill:none;overflow:visible;pointer-events:none;opacity:.4}
+.page-wave-field{position:fixed;z-index:1;left:-10%;top:16vh;width:120%;height:68vh;fill:none;overflow:visible;pointer-events:none;opacity:.28}
 .page-wave-field path{stroke:#0054FF;stroke-width:1.35;vector-effect:non-scaling-stroke;stroke-dasharray:9 19;stroke-linecap:round;opacity:.62;animation:wave-drift 17s linear infinite}
 .page-wave-field path+path{stroke:#8F99A8;stroke-width:1;opacity:.38;stroke-dasharray:5 22;animation-duration:25s;animation-direction:reverse}
 .hero-copy{position:absolute;z-index:2;left:clamp(24px,9vw,145px);top:50%;width:min(78vw,1000px);padding:0;transform:translateY(-46%);filter:none;opacity:1;display:block}
@@ -39,7 +39,7 @@
 .roi-band{margin-top:76px;padding:31px 35px;grid-template-columns:86px 1fr auto;gap:27px;background:#0054FF}
 .roi-copy p{font-size:9px;max-width:620px}
 .roi-link{font-size:8px}
-.projects{position:relative;isolation:isolate;overflow:hidden;padding:83px 0 68px;background:#0A0F1D}
+.projects{position:relative;z-index:2;isolation:isolate;overflow:hidden;padding:83px 0 68px;background:transparent}
 .projects-head{margin-bottom:39px}
 .projects-head h2{font-size:clamp(55px,7vw,88px)}
 .projects-head>p{font-size:10px;max-width:340px}
@@ -153,9 +153,9 @@ body.is-loading{overflow:hidden}
 
 /* Service catalog and responsive layouts for tablets and phones. */
 .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.catalog-card{position:relative;min-height:250px;padding:27px 28px 22px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.025);transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.catalog-card{position:relative;z-index:2;min-height:250px;padding:27px 28px 22px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:rgba(10,15,29,.96);transition:transform .35s ease,border-color .35s ease,background .35s ease}
 .catalog-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 0%,rgba(0,84,255,.14),transparent 43%);opacity:.5;transition:opacity .35s ease}
-.catalog-card:hover{transform:translateY(-4px);border-color:rgba(0,84,255,.7);background:rgba(255,255,255,.04)}
+.catalog-card:hover{transform:translateY(-4px);border-color:rgba(0,84,255,.7);background:#0A0F1D}
 .catalog-card:hover:before{opacity:1}
 .catalog-number{position:relative;z-index:1;font:9px "JetBrains Mono",monospace;letter-spacing:.11em;color:#8F99A8}
 .catalog-mark{position:absolute;right:30px;top:24px;width:62px;height:62px;border:1px solid rgba(0,84,255,.55);border-radius:50%;opacity:.48;transition:transform .5s ease,opacity .35s ease;box-shadow:0 0 0 9px rgba(0,84,255,.06),0 0 0 18px rgba(0,84,255,.035)}
@@ -174,7 +174,7 @@ body.is-loading{overflow:hidden}
 .secondary-cta span{color:#8fafff;transition:transform .25s ease}
 .secondary-cta:hover,.secondary-cta:focus-visible{transform:translateY(-2px);border-color:#0054FF;background:rgba(0,84,255,.12)}
 .secondary-cta:hover span,.secondary-cta:focus-visible span{transform:translate(3px,3px)}
-.solutions,.projects,.closing{scroll-margin-top:82px}
+.solutions,.closing,.footer{position:relative;z-index:2;scroll-margin-top:82px}
 @media(min-width:621px) and (max-width:980px){
   .hero-canvas{height:min(820px,100svh);min-height:700px}
   .hero-copy{left:6vw;width:88vw}
