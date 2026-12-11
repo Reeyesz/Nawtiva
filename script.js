@@ -18,7 +18,7 @@ document.body.classList.add('is-loading');
 window.addEventListener('load', () => window.setTimeout(dismissLoader, 450), { once: true });
 window.setTimeout(dismissLoader, 1700);
 
-document.querySelectorAll('.service, .project, .roi-band, .review-band, .about-block, .contact-block')
+document.querySelectorAll('.catalog-card, .project, .roi-band, .review-band, .about-block, .contact-block')
   .forEach((item, index) => {
     item.classList.add('reveal');
     item.style.transitionDelay = `${(index % 3) * 70}ms`;
