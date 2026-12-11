@@ -1,0 +1,4 @@
+.review-signal{min-width:57px;padding:8px 7px;border:1px solid #6f96ff;color:#a8c0ff;font:6px/1.6 var(--mono);letter-spacing:.1em;text-align:center}
+a:focus-visible,button:focus-visible{outline:2px solid #8eafff;outline-offset:4px}
+.roi-copy p{max-width:620px}
+@media(max-width:620px){.review-signal{min-width:42px;padding:6px 4px;font-size:5px}}
