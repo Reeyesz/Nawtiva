@@ -51,6 +51,8 @@ window.addEventListener('scroll', () => {
     heroCanvas.style.setProperty('--hero-blur', `${progress * 8}px`);
     heroCanvas.style.setProperty('--hero-opacity', String(1 - progress * 0.32));
     heroCanvas.style.setProperty('--hero-shift', `${progress * -10}px`);
+    document.documentElement.style.setProperty('--page-wave-shift', `${Math.max(-120, window.scrollY * -0.06)}px`);
+    document.documentElement.style.setProperty('--page-wave-shift-secondary', `${Math.max(-80, window.scrollY * -0.035)}px`);
     topbar.classList.toggle('scrolled', window.scrollY > 24);
     scrollFrame = 0;
   });

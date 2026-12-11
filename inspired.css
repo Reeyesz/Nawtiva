@@ -217,3 +217,10 @@ body.is-loading{overflow:hidden}
 }
 @media(hover:none){.catalog-card:hover{transform:none}.catalog-card:active{border-color:#0054FF;background:rgba(0,84,255,.08)}.primary-cta:active,.secondary-cta:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:before,.catalog-mark,.catalog-card>a span,.secondary-cta,.secondary-cta span{transition:none}}
+
+/* Persistent brand waves: a soft animated layer across the full scroll. */
+body:before,body:after{content:"";position:fixed;inset:-34vmax;z-index:5;pointer-events:none;will-change:transform;mix-blend-mode:screen}
+body:before{background:repeating-radial-gradient(ellipse at 65% 42%,transparent 0 76px,rgba(0,84,255,.12) 77px 78px,transparent 79px 142px),repeating-radial-gradient(ellipse at 17% 83%,transparent 0 112px,rgba(143,153,168,.09) 113px 114px,transparent 115px 195px);opacity:.62;transform:translate3d(0,var(--page-wave-shift,0px),0);animation:page-wave-flow 32s ease-in-out infinite alternate}
+body:after{background:repeating-radial-gradient(ellipse at 36% 63%,transparent 0 128px,rgba(0,84,255,.09) 129px 130px,transparent 131px 220px);opacity:.46;transform:translate3d(0,var(--page-wave-shift-secondary,0px),0);animation:page-wave-flow 43s ease-in-out infinite alternate-reverse}
+@keyframes page-wave-flow{to{rotate:9deg;scale:1.035}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none;transform:none!important}}
