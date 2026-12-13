@@ -242,3 +242,13 @@ body.is-loading{overflow:hidden}
 /* Keep footer links readable on narrow screens. */
 @media(max-width:620px){.footer{flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:12px;padding-bottom:12px}.footer-socials{flex-basis:100%;justify-content:center;order:1}}
 
+/* Conversion details: keep service CTAs clear and the trust note below both hero actions. */
+/* Conversion details: keep service CTAs clear and the trust note below both hero actions. */
+.hero-actions .hero-trust{flex-basis:100%;margin-top:0;color:#c5ccda;font-size:11px;line-height:1.5}
+.hero-trust:before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 1px 0;background:#0054FF}
+.catalog-card .catalog-whatsapp{justify-content:center;min-height:42px;margin-top:3px;padding:10px 12px;border:1px solid #0054FF;background:#0054FF;color:#fff;font-size:12px}
+.catalog-card .catalog-whatsapp span{color:#fff}
+.catalog-card .catalog-whatsapp:hover{background:#1647d6;border-color:#1647d6;color:#fff}
+.catalog-card .catalog-more{min-height:26px;margin-top:6px;color:#aab8d2;font-size:11px;font-weight:500}
+.catalog-card .catalog-more:hover{color:#fff}
+

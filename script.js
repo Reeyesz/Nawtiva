@@ -15,8 +15,13 @@ const dismissLoader = () => {
   window.setTimeout(() => loader.remove(), 380);
 };
 document.body.classList.add('is-loading');
-requestAnimationFrame(() => window.setTimeout(dismissLoader, 90));
-window.setTimeout(dismissLoader, 900);
+const dismissAfterDomReady = () => window.setTimeout(dismissLoader, 80);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', dismissAfterDomReady, { once: true });
+} else {
+  dismissAfterDomReady();
+}
+window.setTimeout(dismissLoader, 180);
 
 document.querySelectorAll('.catalog-card, .project, .roi-band, .review-band, .about-block, .contact-block, .plan-card, .bundle-card, .guarantee-points article, .faq-list details')
   .forEach((item, index) => {
