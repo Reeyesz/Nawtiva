@@ -123,7 +123,7 @@ body{font-family:"Inter",Arial,sans-serif}
 
 /* A brief brand-led entrance, plus tactile controls. */
 body.is-loading{overflow:hidden}
-.site-loader{position:fixed;z-index:1000;inset:0;display:grid;place-content:center;justify-items:center;gap:24px;background:#0A0F1D;transition:opacity .55s ease,visibility .55s ease}
+.site-loader{position:fixed;z-index:1000;inset:0;display:grid;place-content:center;justify-items:center;gap:24px;background:#0A0F1D;transition:opacity .32s ease,visibility .32s ease}
 .site-loader img{width:min(230px,62vw);height:auto;animation:loader-logo 1.1s ease-in-out infinite alternate}
 .site-loader>span{font:9px "JetBrains Mono",monospace;letter-spacing:.18em;color:#8F99A8}
 .loader-wave{width:min(240px,62vw);height:auto;overflow:visible}
@@ -213,4 +213,32 @@ body.is-loading{overflow:hidden}
 }
 @media(hover:none){.catalog-card:hover{transform:none}.catalog-card:active{border-color:#0054FF;background:rgba(0,84,255,.08)}.primary-cta:active,.secondary-cta:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:before,.catalog-mark,.catalog-card>a span,.secondary-cta,.secondary-cta span{transition:none}}
+
+/* Compact entry combos and transparent service terms. */
+.home-bundles{display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:12px;align-items:stretch;margin-top:27px}
+.home-bundles-head,.home-bundle{min-height:180px;padding:21px 22px;background:#0b1224;border:1px solid rgba(210,221,242,.16)}
+.home-bundles-head{display:flex;flex-direction:column;justify-content:center}
+.home-bundles-head h3{margin:17px 0 0;font:800 clamp(25px,3vw,38px)/.98 "Inter",Arial,sans-serif;letter-spacing:-.065em}
+.home-bundles-head h3 em{font-style:normal;color:var(--blue)}
+.home-bundle{display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.home-bundle:hover{border-color:rgba(0,84,255,.7);transform:translateY(-3px)}
+.bundle-label{color:#8fafff;font:9px "JetBrains Mono",monospace;letter-spacing:.1em}
+.home-bundle h4{margin:13px 0 4px;font:600 19px "Inter",Arial,sans-serif}
+.home-bundle strong{font:800 25px "Inter",Arial,sans-serif;letter-spacing:-.05em}
+.home-bundle strong small{font:10px "JetBrains Mono",monospace;letter-spacing:0;color:#aab4c6}
+.home-bundle p{margin:8px 0 13px;color:#bdc6d5;font-size:12px;line-height:1.5}
+.home-bundle>a{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(210,221,242,.12);color:#fff;text-decoration:none;font-size:12px;font-weight:600}
+.home-bundle>a span{color:#8fafff;transition:transform .25s}
+.home-bundle>a:hover span{transform:translate(3px,-3px)}
+.service-terms{margin:16px 0 0;padding:13px 16px;border-left:2px solid var(--blue);background:rgba(255,255,255,.035);color:#bdc6d5;font-size:12px;line-height:1.65}
+.pricing-terms{max-width:1120px;margin:-16px auto 23px}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{color:#c5ccda;text-decoration:none;font:9px "JetBrains Mono",monospace;transition:color .2s}
+.footer-socials a:hover{color:#8fafff}
+@media(max-width:850px){.home-bundles{grid-template-columns:1fr 1fr}.home-bundles-head{grid-column:1/-1;min-height:auto;padding:17px 20px}.home-bundles-head h3 br{display:none}}
+@media(max-width:620px){.home-bundles{grid-template-columns:1fr;gap:9px;margin-top:20px}.home-bundles-head,.home-bundle{min-height:0;padding:18px}.home-bundles-head h3{font-size:30px}.home-bundle h4{font-size:18px}.home-bundle p{font-size:12px}.service-terms{font-size:11px;padding:12px}.pricing-terms{margin:0 18px 20px}.footer-socials{gap:9px}.footer-socials a{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.home-bundle{transition:none}}
+
+/* Keep footer links readable on narrow screens. */
+@media(max-width:620px){.footer{flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:12px;padding-bottom:12px}.footer-socials{flex-basis:100%;justify-content:center;order:1}}
 

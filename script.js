@@ -12,11 +12,11 @@ const dismissLoader = () => {
   loader.classList.add('is-leaving');
   document.body.classList.remove('is-loading');
   document.body.classList.add('is-ready');
-  window.setTimeout(() => loader.remove(), 650);
+  window.setTimeout(() => loader.remove(), 380);
 };
 document.body.classList.add('is-loading');
-window.addEventListener('load', () => window.setTimeout(dismissLoader, 450), { once: true });
-window.setTimeout(dismissLoader, 1700);
+requestAnimationFrame(() => window.setTimeout(dismissLoader, 90));
+window.setTimeout(dismissLoader, 900);
 
 document.querySelectorAll('.catalog-card, .project, .roi-band, .review-band, .about-block, .contact-block, .plan-card, .bundle-card, .guarantee-points article, .faq-list details')
   .forEach((item, index) => {
