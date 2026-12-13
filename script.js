@@ -46,7 +46,7 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
 }));
 
 const topbar = document.querySelector('.topbar');
-const scrollSections = [...document.querySelectorAll('.hero, .solutions, .projects, .closing, .pricing-hero, .price-service, .bundles, .guarantee, .faq, .pricing-last')];
+const scrollSections = [...document.querySelectorAll('.solutions, .projects, .closing, .pricing-hero, .price-service, .bundles, .guarantee, .faq, .pricing-last')];
 scrollSections.forEach((section) => section.classList.add('scroll-focus-section'));
 let scrollFrame = 0;
 const updateScrollFocus = () => {
